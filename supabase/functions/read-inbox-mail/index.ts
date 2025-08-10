@@ -265,7 +265,7 @@ serve(async (req) => {
           if (!existingTok) {
             const { error: insertShadowErr } = await supabase
               .from('tokens')
-              .insert({ token, product_id: product.id, name: 'MASTER-LINK', credits: 0 });
+              .insert({ token, product_id: product.id, name: product.name, credits: 0 });
             if (insertShadowErr) console.error('Failed to insert shadow token for FK:', insertShadowErr);
           }
         }
